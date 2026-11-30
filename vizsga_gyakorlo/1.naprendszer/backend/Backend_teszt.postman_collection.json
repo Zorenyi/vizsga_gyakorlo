@@ -1,0 +1,36 @@
+{
+  "info": {
+    "name": "Backend teszt",
+    "_postman_id": "4e8f74f3-6d3d-4c77-9b36-1d3d1a2e5a10",
+    "description": "A Naprendszer backend kötelező végpontjainak tesztelése.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Bolygók lekérdezése",
+      "request": { "method": "GET", "header": [], "url": "http://localhost:3000/bolygok" }
+    },
+    {
+      "name": "Bolygótípusok lekérdezése",
+      "request": { "method": "GET", "header": [], "url": "http://localhost:3000/api/tipus" }
+    },
+    {
+      "name": "Új bolygó hozzáadása",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"neve\": \"Próba bolygó\",\n  \"tipus_id\": 1,\n  \"tomeg\": 0.5,\n  \"egyenlitori_sugar\": 0.7,\n  \"holdak_szama\": 2,\n  \"nap_tavolsag\": 12.5,\n  \"fold_tavolsag\": 11.5,\n  \"leiras\": \"Teszt bolygó leírása.\",\n  \"url\": \"https://example.com/bolygo.jpg\"\n}" },
+        "url": "http://localhost:3000/api/ujbolygo"
+      }
+    },
+    {
+      "name": "Bolygó törlése (a bolygo_id értékét módosítsd)",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"bolygo_id\": 9\n}" },
+        "url": "http://localhost:3000/api/torles"
+      }
+    }
+  ]
+}
